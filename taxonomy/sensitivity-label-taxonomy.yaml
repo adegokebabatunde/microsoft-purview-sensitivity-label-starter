@@ -1,0 +1,118 @@
+# Microsoft Purview — Default Sensitivity Label Taxonomy (Starter)
+# Public-safe template. Replace display names, tooltips, and colors with your
+# organization's approved policy language before publishing.
+#
+# Publish order matters: lowest sensitivity (priority 0) first.
+# See label-priority-order.md for why.
+
+version: "1.0.0"
+metadata:
+  owner: "Information Protection / Compliance team"
+  review_cadence: "Quarterly"
+  applies_to:
+    - "Files (Word, Excel, PowerPoint, PDF)"
+    - "Emails (Outlook)"
+    - "Meetings"
+    - "Optionally: container labels for SharePoint sites and Teams (see roadmap)"
+
+labels:
+  - name: "Public"
+    priority: 0
+    color: "#737373"
+    description: "Approved for unrestricted external sharing. No business impact if disclosed."
+    scope: [file, email]
+    marking:
+      footer: "Public"
+    protection:
+      encryption: false
+      content_marking: true
+    examples:
+      - "Published marketing material"
+      - "Public press releases"
+      - "Open job postings"
+
+  - name: "General"
+    priority: 1
+    color: "#13A10E"
+    description: "Default for internal business content with no restricted audience."
+    scope: [file, email]
+    marking:
+      footer: "General — Internal"
+    protection:
+      encryption: false
+      content_marking: true
+    default: true
+    examples:
+      - "Internal project documents"
+      - "Routine internal email"
+      - "Draft collateral not yet public"
+
+  - name: "Confidential"
+    priority: 2
+    color: "#EAA300"
+    description: "Sensitive business content. Limited internal audience; external sharing requires justification."
+    scope: [file, email]
+    marking:
+      header: "Confidential"
+      footer: "Confidential — Handle with care"
+    protection:
+      encryption: false        # marking-only at this tier for adoption; tighten later
+      content_marking: true
+    examples:
+      - "Internal financial summaries (non-board)"
+      - "Customer project documentation"
+      - "Architecture and design records"
+
+  - name: "Confidential \\ Finance"
+    priority: 3
+    color: "#D13438"
+    description: "Highly sensitive financial content restricted to the finance function and named approvers."
+    scope: [file, email]
+    marking:
+      header: "Confidential — Finance"
+      footer: "Restricted distribution"
+    protection:
+      encryption: true
+      rights:
+        - audience: "Finance security group"
+          permissions: [view, edit, print]
+        - audience: "Named approvers group"
+          permissions: [view]
+      allow_offline_access_days: 7
+    examples:
+      - "Board decks"
+      - "Pre-release financial results"
+      - "M&A working papers"
+
+  - name: "Highly Confidential"
+    priority: 4
+    color: "#A4262C"
+    description: "Most sensitive content. Disclosure would cause serious harm. Strict need-to-know."
+    scope: [file, email]
+    marking:
+      header: "Highly Confidential"
+      footer: "Do not forward — Strict need-to-know"
+    protection:
+      encryption: true
+      rights:
+        - audience: "Named project security group"
+          permissions: [view, edit]
+      allow_offline_access_days: 3
+      double_key_encryption: false   # enable only if a regulatory requirement applies
+    examples:
+      - "Regulated personal data sets"
+      - "Security incident details"
+      - "Legal privilege material"
+
+publishing:
+  policies:
+    - name: "All staff — recommend mode"
+      audience: "All employees"
+      labels: [Public, General, Confidential]
+      mode: "recommend"      # start non-mandatory to build trust
+      default_label: "General"
+    - name: "Finance — enforced"
+      audience: "Finance security group"
+      labels: [Public, General, Confidential, "Confidential \\ Finance", "Highly Confidential"]
+      mode: "mandatory"
+      default_label: "General"

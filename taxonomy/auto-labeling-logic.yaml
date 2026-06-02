@@ -1,0 +1,53 @@
+# Sample auto-labeling / recommended-labeling conditions.
+# These are HYPOTHESES — validate each against your real content in a pilot
+# before promoting from "recommend" to "automatic". Sensitive information type
+# (SIT) names and availability vary by region and license; confirm on
+# Microsoft Learn.
+
+version: "1.0.0"
+mode_guidance:
+  recommend_first: true
+  promote_to_automatic_after: "Pilot shows < 5% false-positive rate over 2 weeks"
+
+rules:
+  - id: AL-001
+    target_label: "Highly Confidential"
+    apply_mode: "automatic"
+    conditions:
+      any_of:
+        - sensitive_info_type: "U.S. Social Security Number (SSN)"
+          min_count: 1
+        - sensitive_info_type: "Credit Card Number"
+          min_count: 5
+        - sensitive_info_type: "EU National Identification Number"
+          min_count: 1
+    rationale: "High-volume or high-risk regulated identifiers warrant the top tier."
+
+  - id: AL-002
+    target_label: "Confidential \\ Finance"
+    apply_mode: "recommend"
+    conditions:
+      all_of:
+        - keyword_any: ["board deck", "EBITDA", "pre-release results", "forecast (confidential)"]
+        - location_any: ["Finance SharePoint site", "Finance Teams"]
+    rationale: "Finance-specific language plus finance location strongly implies finance-restricted content."
+
+  - id: AL-003
+    target_label: "Confidential"
+    apply_mode: "recommend"
+    conditions:
+      any_of:
+        - keyword_any: ["confidential", "internal only", "do not distribute"]
+        - trainable_classifier: "Source Code"   # example; swap for your relevant classifier
+    rationale: "Explicit confidentiality language or sensitive content classes."
+
+  - id: AL-004
+    target_label: "General"
+    apply_mode: "default"
+    conditions:
+      fallback: true
+    rationale: "Everything not matched above defaults to General so nothing is left unlabeled."
+
+exclusions:
+  - "Do not auto-apply encryption labels to shared mailboxes without testing."
+  - "Exclude known public marketing libraries from upward auto-labeling."

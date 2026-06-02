@@ -1,0 +1,16 @@
+Content Type,Audience,Contains Regulated Data,Business Impact if Leaked,Recommended Label,Protection Mode,Notes
+Published marketing collateral,Anyone,No,None,Public,Marking only,Safe for website and social
+Open job posting,Anyone,No,None,Public,Marking only,External by design
+Internal project plan,Internal staff,No,Low,General,Marking only,Default for day-to-day work
+Routine internal email,Internal staff,No,Low,General,Marking only,Do not over-label routine mail
+Customer project documentation,Project team + customer,No,Medium,Confidential,Marking only,Tighten to encryption if contract requires
+Architecture / design record,Internal architects,No,Medium,Confidential,Marking only,Improves Copilot grounding quality
+Vendor contract draft,Legal + sponsor,No,Medium,Confidential,Marking only,Move up if pricing is sensitive
+Internal financial summary (non-board),Finance + leadership,No,High,Confidential,Marking only,Escalate to Finance label near reporting dates
+Board deck,Board + named approvers,No,High,Confidential \ Finance,Encryption,Restrict to finance + approver groups
+Pre-release financial results,Finance + approvers,Yes,Severe,Confidential \ Finance,Encryption,Strictly time-boxed audience
+M&A working papers,Deal team only,No,Severe,Confidential \ Finance,Encryption,Need-to-know; consider Highly Confidential
+Dataset with national IDs / SSN,Compliance + owner,Yes,Severe,Highly Confidential,Encryption + auto-label,Auto-label on sensitive info type
+Security incident report,Security team,Yes,Severe,Highly Confidential,Encryption,Do not forward
+Legal privilege material,Legal only,Maybe,Severe,Highly Confidential,Encryption,Coordinate with counsel
+Personal HR record,HR + employee,Yes,High,Highly Confidential,Encryption,Region-specific rules may apply
